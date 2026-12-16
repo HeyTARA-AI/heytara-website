@@ -492,6 +492,9 @@ function withLeadSource(data) {
       _subject: 'New HeyTARA partner application',
       form: 'partner',
       name: val('p-name'), email: val('p-email'), company: val('p-company'),
+      // Formspree form xyegzjnk requires a "restaurant" field (set for the demo form).
+      // Without it Formspree returns 422 and the user sees "Something went wrong".
+      restaurant: val('p-company'),
       phone: val('p-phone'), partner_type: val('p-type'), message: val('p-message'),
       timestamp: new Date().toISOString(),
     };
@@ -585,6 +588,7 @@ function withLeadSource(data) {
       _gotcha: (form.querySelector('input[name="_gotcha"]') || {}).value || '',
       form: 'ivr-recording',
       name: val('r-name'), company: val('r-company'), email: val('r-email'),
+      restaurant: val('r-company'), // required by Formspree (see partner form note)
       voice: voice, file_format: val('r-format'), script: val('r-script'),
       pronunciation_notes: val('r-pron'), additional_instructions: val('r-notes'),
       price: '$20 per recording',
